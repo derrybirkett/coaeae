@@ -1,0 +1,94 @@
+---
+title: "Extending the Moleskine to Mobile"
+publishedAt: "2026-04-08"
+summary: "How I added Expo and React Native to my Claude Code skills repo — and why mobile felt like the natural next step."
+---
+
+## The system needed a new domain. Mobile was the obvious one.
+
+Two weeks ago I wrote about building a self-improving Claude Code skills repo. The core loop was working — commits logged, weekly reviews ran, unused skills got pruned. But the whole thing was scoped to web. Next.js, Supabase, Vercel. Desktop-shaped problems.
+
+I've been wanting to ship something on mobile for a while. Not a wrapped web view — a proper native app. So I added a new domain to the system: Expo and React Native.
+
+## Why Expo
+
+I looked at three options: raw React Native, Expo managed, and Expo with dev builds. Raw RN felt like signing up for build tooling pain I didn't need. Expo managed is fast but limiting — the moment you need a native module that isn't supported, you're stuck.
+
+Expo with development builds hit the sweet spot. You get the Expo DX — fast refresh, Expo Go for quick iteration, EAS for builds — but you can eject to native when you need to. And with the new Expo Router, the mental model maps cleanly from Next.js. File-based routing, layouts, the same patterns I already use.
+
+One codebase, two platforms, and a path to native modules when I need them. Good enough.
+
+## What I added to the skills repo
+
+Three things:
+
+**1. Mobile prefs in `CLAUDE.md`**
+
+```markdown
+## Mobile Development
+
+Stack: Expo SDK 52+, React Native, Expo Router, TypeScript
+Testing: Expo Go for dev, EAS Build for production
+Patterns: File-based routing, shared components with web where possible
+Avoid: Ejecting unless absolutely necessary, platform-specific code without abstraction
+```
+
+Short. Operative. Loads every session.
+
+**2. Full context in `notes/prefs-mobile.md`**
+
+This one has the reasoning. Why Expo over raw RN. When to use EAS Build vs Expo Go. How to handle platform-specific styling. The navigation patterns I prefer. Claude reads this when I need depth, but the `CLAUDE.md` block handles the 80% case.
+
+**3. A new skill: `expo-init`**
+
+```markdown
+# expo-init
+
+Scaffold a new Expo project with my conventions.
+
+## What it does
+- Creates new Expo project with Expo Router
+- Sets up TypeScript config matching my web projects
+- Adds my standard folder structure (app/, components/, lib/)
+- Configures EAS for iOS and Android builds
+- Adds base Tailwind-style utility classes via NativeWind
+
+## When to use
+When starting a new mobile project from scratch.
+```
+
+The skill does in one command what would otherwise take me twenty minutes of boilerplate and config copying.
+
+## The thing that surprised me
+
+I expected mobile to feel like a different world. Different patterns, different debugging, different deployment. And some of that's true — you're not deploying to Vercel, you're submitting to app stores.
+
+But the actual development loop? Remarkably similar. Write TypeScript. Components render UI. State flows down. Expo Go hot-reloads faster than Next.js dev server half the time.
+
+The skills I already had — `spec-first`, `lean-review` — worked without modification. The domain changed but the process didn't. That felt like validation that the two-layer model (skills vs agents) was right. Skills are process. Agents are domain. Adding a domain didn't require rebuilding the process.
+
+## The first project
+
+A habit tracker. Nothing fancy — just something I'd actually use daily. Three screens, local storage with a sync layer for later, notifications for reminders.
+
+I'm building it with the new setup. So far the flow is:
+
+1. `expo-init` scaffolds the project
+2. `spec-first` writes the feature spec before any code
+3. Build in Expo Go, test on my actual phone
+4. `wrap-up` commits with semver tag when a feature's done
+5. `weekly-review` captures what worked and what didn't
+
+The activity log now has commits from two repos — the web blog and the mobile app. Same system, different outputs.
+
+## What's next
+
+EAS Build is configured but I haven't pushed to TestFlight yet. That's the next milestone — getting the build pipeline working end-to-end so deploys are as frictionless as `git push` on the web side.
+
+After that, the interesting problem is shared components. Some UI — buttons, inputs, cards — should work on both web and mobile. NativeWind gets me part of the way there. But I haven't figured out the right abstraction layer yet. That's a post for later.
+
+## The takeaway
+
+If your skills system is well-structured, adding a new domain should feel like plugging in a new module, not rebuilding the house. Update `CLAUDE.md`, add detailed notes, maybe write one or two domain-specific skills. The process layer stays the same.
+
+Mobile was the test case. It worked. Now I'm curious what domain comes next.
