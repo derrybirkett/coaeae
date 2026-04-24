@@ -6,13 +6,13 @@ summary: "How I turned a passive prefs file into a self-improving Claude Code sk
 
 ## My AI config was documentation. I turned it into a system that teaches itself.
 
-I had a `prefs.yaml` in a GitHub repo. It described my stack — Next.js, Supabase, Stripe, shadcn, Vercel. Completely useless unless I remembered to paste it in. Claude didn't read it automatically. It was a note to myself dressed up as config.
+I had a `prefs.yaml` in a GitHub repo. It described my stack — Next.js, Supabase, Stripe, shadcn, Vercel. It only did anything when I remembered to paste it into a prompt, so in practice it functioned as a personal note with a `.yaml` extension.
 
 So I rebuilt it properly. Here's what I ended up with and what tripped me up along the way.
 
 ## The problem with passive preferences
 
-A preference in a notes file is one Claude applies when asked. That's not a preference — that's a reminder. I wanted Claude to apply my conventions automatically, every session, without me having to say anything.
+A preference in a notes file only applies when I remember to surface it, which makes it a reminder. I wanted Claude to apply my conventions automatically, every session, without me having to say anything.
 
 The fix: `CLAUDE.md`. It loads every session. Anything in there is operative. So I encode everything twice — a short block in `CLAUDE.md` (always-on, drives passive decisions) and full detail in `notes/prefs.md` (for when you need the reasoning). The CLAUDE.md block is the one that actually matters.
 
